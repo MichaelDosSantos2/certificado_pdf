@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.MinisterialesController"
+            stylesheets="@../css/estilo.css">
+
+    <!-- CABECERA -->
+
+    <top>
+        <VBox alignment="CENTER"
+              spacing="6"
+              style="-fx-background-color:#1A5FA8;-fx-padding:18;">
+
+            <Label text="Generador de Certificados"
+                   style="-fx-text-fill:white;-fx-font-size:20px;-fx-font-weight:bold;"/>
+
+            <Label fx:id="lblTipo"
+                   style="-fx-text-fill:white;"/>
+
+            <Button text="← Volver al Menú"
+                    onAction="#volver"
+                    style="-fx-background-color:transparent;
+                           -fx-text-fill:white;
+                           -fx-cursor:hand;
+                           -fx-underline:true;"/>
+
+        </VBox>
+    </top>
+
+    <!-- CENTRO -->
+
+    <center>
+
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+
+            <!-- DATOS PERSONALES -->
+
+            <Tab text="DATOS PERSONALES">
+
+                <GridPane hgap="10" vgap="12">
+
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <Label text="NOMBRE Y APELLIDO"/>
+                    <TextField fx:id="txtNombre"
+                               GridPane.columnIndex="1"
+                               prefWidth="320"/>
+
+                    <Label text="DNI"
+                           GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtDni"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="1"/>
+
+                    <Label text="PROVINCIA DE NACIMIENTO"
+                           GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtProvinciaNacimiento"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="2"/>
+
+                    <Label text="FECHA DE NACIMIENTO"
+                           GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtFechaNacimiento"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="3"/>
+
+                </GridPane>
+
+            </Tab>
+
+            <!-- DATOS ACADÉMICOS -->
+
+            <Tab text="DATOS ACADÉMICOS">
+
+                <GridPane hgap="10" vgap="12">
+
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <Label text="ÁREA"/>
+                    <TextField fx:id="txtArea"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="TIPO DE CERTIFICADO"
+                           GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtTipoCertificado"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="1"/>
+
+                    <Label text="HORAS RELOJ"
+                           GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtHorasReloj"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="2"/>
+
+                    <Label text="FECHA DE EGRESO"
+                           GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtFechaEgreso"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="3"/>
+
+                    <Label text="ANEXO"
+                           GridPane.rowIndex="4"/>
+                    <TextField fx:id="txtAnexo"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="4"/>
+
+                    <Label text="NÚMERO CENTRO DE FORMACIÓN"
+                           GridPane.rowIndex="5"/>
+                    <TextField fx:id="txtNumeroCentroFormacion"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="5"/>
+
+                </GridPane>
+
+            </Tab>
+
+            <!-- CERTIFICADO -->
+
+            <Tab text="CERTIFICADO">
+
+                <GridPane hgap="10" vgap="12">
+
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <Label text="SERIE"/>
+                    <TextField fx:id="txtSerie"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="NÚMERO DEL CERTIFICADO"
+                           GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtNumeroCertificado"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="1"/>
+
+                    <Label text="CÓDIGO DEL CERTIFICADO"
+                           GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtCodigoCertificado"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="2"/>
+
+                    <Label text="AÑO DEL CERTIFICADO"
+                           GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtAñoCertificado"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="3"/>
+
+                    <Label text="CIUDAD"
+                           GridPane.rowIndex="4"/>
+                    <TextField fx:id="txtCiudad"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="4"/>
+
+                    <Label text="DÍA"
+                           GridPane.rowIndex="5"/>
+                    <TextField fx:id="txtDia"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="5"/>
+
+                    <Label text="MES"
+                           GridPane.rowIndex="6"/>
+                    <TextField fx:id="txtMes"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="6"/>
+
+                    <Label text="AÑO"
+                           GridPane.rowIndex="7"/>
+                    <TextField fx:id="txtAño"
+                               GridPane.columnIndex="1"
+                               GridPane.rowIndex="7"/>
+
+                    <Button text="Generar Certificado"
+                            onAction="#generarCertificado"
+                            prefWidth="220"
+                            GridPane.rowIndex="8"
+                            GridPane.columnIndex="1"/>
+
+                    <Label fx:id="lblMensaje"
+                           GridPane.rowIndex="9"
+                           GridPane.columnIndex="1"/>
+
+                </GridPane>
+
+            </Tab>
+
+            <!-- EXCEL -->
+
+            <Tab text="EXCEL">
+
+                <VBox alignment="CENTER"
+                      spacing="15">
+
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <Button text="Seleccionar Excel"
+                            onAction="#seleccionarExcel"/>
+
+                    <Label fx:id="lblExcel"
+                           text="Sin Excel seleccionado"/>
+
+                    <Separator/>
+
+                    <Button text="Generar desde Excel"
+                            onAction="#generarDesdeExcel"
+                            prefWidth="220"/>
+
+                    <Label fx:id="lblArchivo"
+                           text="Sin archivo"/>
+
+                </VBox>
+
+            </Tab>
+
+        </TabPane>
+
+    </center>
+
+</BorderPane>
